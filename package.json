@@ -1,0 +1,9 @@
+{
+  "name": "chromium-safari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless Chromium back end for the Safari app in ios26-demo.html",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "playwright": "^1.49.0" }
+}

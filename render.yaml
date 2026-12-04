@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: chromium-safari
+    runtime: docker
+    plan: starter        # Chromium needs ~1 GB RAM; the free 512 MB plan often runs out
+    healthCheckPath: /api/ping
+    envVars:
+      - key: SERVER_TOKEN
+        generateValue: true
