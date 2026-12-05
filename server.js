@@ -16,7 +16,12 @@ try { ({ chromium } = require('playwright')); }
 catch (e) { console.error('Missing dependency. Run:  npm install && npx playwright install chromium'); process.exit(1); }
 
 const PORT = +process.env.PORT || 3000, HOST = process.env.HOST || '127.0.0.1';
-const HTML = path.join(__dirname, 'ios26-demo.html');
+// serve the demo page whatever it is called (ios26-demo.html, iOS.html, index.html, ...)
+const HTML = (() => {
+  for (const n of ['ios26-demo.html', 'iOS.html', 'index.html']) { const f = path.join(__dirname, n); if (fs.existsSync(f)) return f; }
+  const any = fs.readdirSync(__dirname).find(n => /\.html?$/i.test(n));
+  return path.join(__dirname, any || 'index.html');
+})();
 const TOKEN = process.env.SERVER_TOKEN || '', ALLOW_LOCAL = process.env.ALLOW_LOCAL === '1';
 const SEARCH = process.env.SEARCH_URL || 'https://duckduckgo.com/?q=%s';
 const UA = process.env.USER_AGENT || 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
